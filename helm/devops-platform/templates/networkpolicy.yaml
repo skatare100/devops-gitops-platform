@@ -1,0 +1,7 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: {{ include "devops-platform.name" . }}}
+spec:
+  podSelector: {matchLabels: {app: {{ include "devops-platform.name" . }}}}
+  policyTypes: [Ingress]
+  ingress: [{ports: [{port: 8000}]}]
